@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahma Boughale — AI Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EDD8;
+    --sand-dark: #E8D9B8;
+    --ochre: #C9882A;
+    --ochre-light: #E8A83E;
+    --river: #1B4F6B;
+    --river-deep: #0E2F42;
+    --river-light: #2E7BA0;
+    --night: #0A1929;
+    --text: #1C1410;
+    --text-muted: #5C4F3D;
+    --white: #FFFDF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(245, 237, 216, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 136, 42, 0.2);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--river-deep); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--text-muted); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ochre); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 60px 80px 60px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ochre); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 1px; background: var(--ochre);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--river-deep); margin-bottom: 12px;
+  }
+  h1 em { font-style: italic; color: var(--ochre); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: var(--text-muted); margin-bottom: 36px; line-height: 1.5;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--text); max-width: 460px; margin-bottom: 48px;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px;
+  }
+  .badge {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid;
+  }
+  .badge-river { color: var(--river); border-color: var(--river); background: rgba(27,79,107,0.06); }
+  .badge-ochre { color: var(--ochre); border-color: var(--ochre); background: rgba(201,136,42,0.06); }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; background: var(--river-deep); color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--river); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 13px 32px; background: transparent;
+    border: 1.5px solid var(--river-deep); color: var(--river-deep);
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--river-deep); color: var(--white); }
+
+  .hero-right {
+    background: var(--river-deep);
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  /* River SVG animation */
+  .river-visual {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .river-visual svg { width: 100%; height: 100%; }
+
+  .hero-stat-block {
+    position: relative; z-index: 2;
+    padding: 60px 50px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; width: 100%;
+  }
+  .stat-item {
+    background: rgba(255,253,247,0.05);
+    padding: 28px 24px;
+    border: 1px solid rgba(255,253,247,0.08);
+  }
+  .stat-item:hover { background: rgba(255,253,247,0.08); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--ochre-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,253,247,0.5);
+    margin-top: 8px;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 60px; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 20px;
+    margin-bottom: 60px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--ochre); letter-spacing: 0.1em;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--river-deep);
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--white); }
+  .research-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .research-card {
+    padding: 44px 40px;
+    background: var(--sand);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .research-card:hover { background: var(--sand-dark); }
+  .research-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--river);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.35s ease;
+  }
+  .research-card:hover::before { transform: scaleY(1); }
+  .card-icon {
+    font-size: 2rem; margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--river-deep); margin-bottom: 12px; line-height: 1.3;
+  }
+  .card-body {
+    font-size: 0.88rem; line-height: 1.75;
+    color: var(--text-muted);
+  }
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; padding: 3px 9px;
+    background: rgba(27,79,107,0.08);
+    color: var(--river); letter-spacing: 0.05em;
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--river-deep); }
+  #publications h2 { color: var(--sand); }
+  #publications .section-num { color: var(--ochre-light); }
+
+  .pub-list { display: flex; flex-direction: column; gap: 2px; }
+  .pub-item {
+    padding: 36px 40px;
+    background: rgba(255,253,247,0.04);
+    border: 1px solid rgba(255,253,247,0.06);
+    transition: background 0.2s;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 32px; align-items: start;
+  }
+  .pub-item:hover { background: rgba(255,253,247,0.07); }
+  .pub-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--ochre-light);
+    letter-spacing: 0.1em; padding-top: 4px;
+    min-width: 44px;
+  }
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--sand); margin-bottom: 8px; line-height: 1.35;
+  }
+  .pub-venue {
+    font-size: 0.83rem; color: rgba(245,237,216,0.55);
+    margin-bottom: 10px; font-style: italic;
+  }
+  .pub-award {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.73rem; font-weight: 500;
+    color: var(--ochre-light);
+    background: rgba(201,136,42,0.15);
+    padding: 4px 12px; letter-spacing: 0.05em;
+  }
+
+  /* ── LEADERSHIP ── */
+  #leadership { background: var(--sand); }
+  .leadership-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .lead-card {
+    padding: 36px 32px;
+    border: 1px solid rgba(27,79,107,0.15);
+    background: var(--white);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .lead-card:hover {
+    box-shadow: 0 12px 40px rgba(14,47,66,0.12);
+    transform: translateY(-3px);
+  }
+  .lead-card-icon { font-size: 2rem; margin-bottom: 16px; }
+  .lead-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--river-deep); margin-bottom: 4px;
+  }
+  .lead-card-role {
+    font-size: 0.78rem; color: var(--ochre);
+    font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .lead-card-body {
+    font-size: 0.85rem; line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── TEACHING ── */
+  #teaching { background: var(--white); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: linear-gradient(to bottom, var(--ochre), var(--river));
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 44px;
+    padding-left: 28px;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute;
+    left: -37px; top: 7px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--ochre); border: 2px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(201,136,42,0.25);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--ochre);
+    letter-spacing: 0.1em; margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--river-deep); margin-bottom: 4px;
+  }
+  .timeline-org {
+    font-size: 0.83rem; color: var(--river-light);
+    font-style: italic; margin-bottom: 10px;
+  }
+  .timeline-body {
+    font-size: 0.85rem; line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .timeline-logos {
+    display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .logo-chip {
+    font-size: 0.65rem; font-weight: 600;
+    padding: 3px 10px; letter-spacing: 0.06em;
+    background: rgba(27,79,107,0.07);
+    color: var(--river); text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--night);
+    text-align: center;
+    padding: 100px 60px;
+  }
+  #contact .section-header { justify-content: center; }
+  #contact h2 { color: var(--sand); }
+  #contact .section-num { color: var(--ochre-light); }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: rgba(245,237,216,0.6); margin-bottom: 48px;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+    margin-top: -20px;
+  }
+  .contact-links {
+    display: flex; justify-content: center;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 60px;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border: 1px solid rgba(245,237,216,0.15);
+    color: rgba(245,237,216,0.7);
+    text-decoration: none; font-size: 0.83rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    border-color: var(--ochre-light);
+    color: var(--ochre-light);
+    background: rgba(201,136,42,0.08);
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    color: rgba(245,237,216,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes riverFlow {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+  .delay-5 { animation-delay: 0.75s; opacity: 0; }
+
+  .river-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: riverFlow 3s ease forwards 0.5s;
+  }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 70px 24px; }
+    .hero-left { padding: 100px 24px 60px; }
+    .research-grid, .leadership-grid { grid-template-columns: 1fr; }
+    .hero-stat-block { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rahma Boughale</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">PhD Candidate · AI Researcher · Nouakchott, Mauritania</div>
+    <h1 class="fade-up delay-1">Rahma<br><em>Boughale</em></h1>
+    <p class="hero-subtitle fade-up delay-2">AI for climate resilience &amp; low-resource languages</p>
+    <p class="hero-bio fade-up delay-3">
+      I develop deep learning systems for flood prediction in data-scarce environments
+      and NLP tools for underrepresented African languages. My work sits at the intersection
+      of satellite remote sensing, climate science, and community-driven AI.
+    </p>
+    <div class="hero-badges fade-up delay-4">
+      <span class="badge badge-river">ENIT · Univ. Tunis El Manar</span>
+      <span class="badge badge-ochre">🏆 Best Paper Award I2COMSAPP'25</span>
+      <span class="badge badge-river">TEDx Nouakchott 2026</span>
+      <span class="badge badge-ochre">Founder, MWiML</span>
+      <span class="badge badge-river">AIMS Senegal Lecturer</span>
+    </div>
+    <div class="hero-ctas fade-up delay-5">
+      <a href="#research" class="btn-primary">View Research</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="river-visual">
+      <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Background gradient -->
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0E2F42"/>
+            <stop offset="100%" stop-color="#0A1929"/>
+          </linearGradient>
+          <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2E7BA0" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#1B4F6B" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="700" fill="url(#bg)"/>
+        
+        <!-- Stars/data points -->
+        <g opacity="0.4">
+          <circle cx="80" cy="60" r="1.5" fill="#E8D9B8"/>
+          <circle cx="180" cy="120" r="1" fill="#E8D9B8"/>
+          <circle cx="320" cy="40" r="2" fill="#E8A83E"/>
+          <circle cx="450" cy="90" r="1.5" fill="#E8D9B8"/>
+          <circle cx="520" cy="150" r="1" fill="#E8D9B8"/>
+          <circle cx="150" cy="200" r="1.5" fill="#E8A83E"/>
+          <circle cx="480" cy="220" r="1" fill="#E8D9B8"/>
+          <circle cx="50" cy="280" r="2" fill="#E8D9B8"/>
+          <circle cx="390" cy="180" r="1" fill="#E8D9B8"/>
+          <circle cx="260" cy="300" r="1.5" fill="#E8A83E"/>
+          <circle cx="540" cy="340" r="1" fill="#E8D9B8"/>
+          <circle cx="100" cy="380" r="1.5" fill="#E8D9B8"/>
+          <circle cx="430" cy="420" r="2" fill="#E8A83E"/>
+        </g>
+
+        <!-- Senegal River path — flowing curves -->
+        <path class="river-path"
+          d="M 0 280 C 60 260, 120 300, 180 285 C 240 270, 280 310, 340 295 C 400 280, 440 320, 500 305 C 540 295, 570 285, 600 290"
+          stroke="url(#riverGrad)" stroke-width="28" fill="none" stroke-linecap="round"/>
+        <path class="river-path"
+          d="M 0 290 C 60 275, 120 312, 180 298 C 240 282, 280 322, 340 307 C 400 292, 440 330, 500 316 C 540 307, 570 298, 600 302"
+          stroke="rgba(46,123,160,0.3)" stroke-width="14" fill="none" stroke-linecap="round"
+          style="animation-delay: 0.8s"/>
+
+        <!-- Grid lines — data feel -->
+        <g stroke="rgba(232,217,184,0.04)" stroke-width="1">
+          <line x1="0" y1="140" x2="600" y2="140"/>
+          <line x1="0" y1="420" x2="600" y2="420"/>
+          <line x1="0" y1="560" x2="600" y2="560"/>
+          <line x1="150" y1="0" x2="150" y2="700"/>
+          <line x1="300" y1="0" x2="300" y2="700"/>
+          <line x1="450" y1="0" x2="450" y2="700"/>
+        </g>
+
+        <!-- Station dots -->
+        <g>
+          <circle cx="140" cy="287" r="6" fill="#E8A83E" opacity="0.9"/>
+          <circle cx="140" cy="287" r="12" fill="none" stroke="#E8A83E" stroke-width="1.5" opacity="0.4"/>
+          <text x="155" y="279" font-family="DM Mono, monospace" font-size="9" fill="rgba(232,217,184,0.6)" letter-spacing="1">ROSSO</text>
+
+          <circle cx="340" cy="295" r="6" fill="#E8A83E" opacity="0.9"/>
+          <circle cx="340" cy="295" r="12" fill="none" stroke="#E8A83E" stroke-width="1.5" opacity="0.4"/>
+          <text x="356" y="287" font-family="DM Mono, monospace" font-size="9" fill="rgba(232,217,184,0.6)" letter-spacing="1">BOGUÉ</text>
+
+          <circle cx="480" cy="309" r="6" fill="#E8A83E" opacity="0.9"/>
+          <circle cx="480" cy="309" r="12" fill="none" stroke="#E8A83E" stroke-width="1.5" opacity="0.4"/>
+          <text x="496" y="301" font-family="DM Mono, monospace" font-size="9" fill="rgba(232,217,184,0.6)" letter-spacing="1">KAÉDI</text>
+        </g>
+
+        <!-- CMAF label -->
+        <text x="50" y="460" font-family="Cormorant Garamond, serif" font-size="52" fill="rgba(232,217,184,0.04)" font-weight="300" letter-spacing="2">CMAF</text>
+        <text x="50" y="530" font-family="Cormorant Garamond, serif" font-size="28" fill="rgba(232,217,184,0.05)" font-style="italic">Senegal River Basin</text>
+      </svg>
+    </div>
+
+    <div class="hero-stat-block">
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Peer-Reviewed Papers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">🏆</div>
+        <div class="stat-label">Best Paper Award</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">River Stations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">MWiML</div>
+        <div class="stat-label">Founder & President</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Research</h2>
+  </div>
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="card-icon">🌊</div>
+      <div class="card-title">Flood Forecasting with Cross-Modal Attention Fusion</div>
+      <p class="card-body">
+        Developing CMAF — a CNN-Transformer hybrid architecture that fuses Sentinel satellite imagery 
+        with meteorological time-series for spatiotemporal flood prediction along the Senegal River Basin 
+        in Mauritania. Targeting multi-horizon forecasting at 1, 3, and 7-day lead times.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Sentinel-1/2</span>
+        <span class="tag">Transformer</span>
+        <span class="tag">ERA5-Land</span>
+        <span class="tag">CHIRPS</span>
+        <span class="tag">PINNs</span>
+      </div>
+    </div>
+    <div class="research-card">
+      <div class="card-icon">🏜️</div>
+      <div class="card-title">AI in Data-Scarce Sahelian Environments</div>
+      <p class="card-body">
+        Designing methods specifically adapted to the data constraints of the Sahel: ungauged basins, 
+        sparse historical records, cloud-covered satellite imagery during flood season. 
+        Focus on Physics-Informed Neural Networks and uncertainty quantification.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Ungauged Basins</span>
+        <span class="tag">Transfer Learning</span>
+        <span class="tag">XAI</span>
+        <span class="tag">Uncertainty QA</span>
+      </div>
+    </div>
+    <div class="research-card">
+      <div class="card-icon">🗣️</div>
+      <div class="card-title">Low-Resource NLP for African Languages</div>
+      <p class="card-body">
+        Building the first English–Hassaniya Arabic parallel corpus with neural machine translation 
+        benchmarks. Extending this work to other Mauritanian national languages (Pulaar, Soninké, Wolof) 
+        for speech-to-speech AI in medical and administrative contexts.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Hassaniya Arabic</span>
+        <span class="tag">mBART</span>
+        <span class="tag">Parallel Corpus</span>
+        <span class="tag">ASR</span>
+      </div>
+    </div>
+    <div class="research-card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Production-Grade ML Systems</div>
+      <p class="card-body">
+        As Head of R&D at Smart MS SA, bridging research and deployment: LLM integration, 
+        cloud-native ML pipelines (AWS, Docker, Kubernetes), and scalable inference systems 
+        for real-world AI applications in Mauritania.
+      </p>
+      <div class="card-tags">
+        <span class="tag">LLMs</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">MLOps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Publications</h2>
+  </div>
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">A Low-Resource English–Hassaniya Parallel Corpus with Neural Machine Translation Benchmarks</div>
+        <div class="pub-venue">2nd International Conference on AI and Its Applications in the Age of Digital Transformation (I2COMSAPP'25) · Springer · Nouakchott, Mauritania</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+          <span class="pub-award">🏆 Best Paper Award — 1st Place</span>
+          <span style="color:rgba(245,237,216,0.4); font-size:0.78rem;">Boughale R., Aw M.A., Abewa M., Nemin A., Jedou C.S.D.M.</span>
+        </div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Enhancing Flood Forecasting with BiLSTM Networks</div>
+        <div class="pub-venue">21st IEEE/ACS International Conference on Computer Systems and Applications (AICCSA 2024) · IEEE · Sousse, Tunisia</div>
+        <span style="color:rgba(245,237,216,0.4); font-size:0.78rem;">Boughale R., Zrelli A., Ezzedine T. · pp. 1–6</span>
+      </div>
+    </div>
+    <div class="pub-item" style="opacity:0.6">
+      <div class="pub-year" style="color:rgba(232,185,115,0.5)">2026</div>
+      <div>
+        <div class="pub-title" style="font-style:italic; font-weight:400">Cross-Modal Attention Fusion for Spatiotemporal Flood Prediction in Data-Scarce Sahelian Environments</div>
+        <div class="pub-venue">In preparation · Target: NeurIPS Climate AI Workshop 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Leadership &amp; Community</h2>
+  </div>
+  <div class="leadership-grid">
+    <div class="lead-card">
+      <div class="lead-card-icon">🤝</div>
+      <div class="lead-card-title">Mauritanian Women in Machine Learning</div>
+      <div class="lead-card-role">Co-founder &amp; President</div>
+      <p class="lead-card-body">
+        Founded MWiML to advance women's representation in AI and STEM across Mauritania. 
+        Officially registered NGO building mentorship programs, training workshops, 
+        and national networking events.
+      </p>
+    </div>
+    <div class="lead-card">
+      <div class="lead-card-icon">⚛️</div>
+      <div class="lead-card-title">Quantum Mauritania</div>
+      <div class="lead-card-role">Team Lead</div>
+      <p class="lead-card-body">
+        Leading Mauritania's quantum computing awareness initiative — organizing 
+        technical workshops and community events to introduce emerging technologies 
+        to the next generation of Mauritanian engineers.
+      </p>
+    </div>
+    <div class="lead-card">
+      <div class="lead-card-icon">🎤</div>
+      <div class="lead-card-title">TEDx Nouakchott Women 2026</div>
+      <div class="lead-card-role">Selected Speaker</div>
+      <p class="lead-card-body">
+        Selected to speak on empowering young women in STEM through AI — 
+        advocating for visibility, representation, and access in the Mauritanian 
+        and broader Francophone African scientific community.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Teaching &amp; Invited Roles</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">JUL–AUG 2025</div>
+      <div class="timeline-title">Invited Lecturer — PDEs and Randomness Summer School</div>
+      <div class="timeline-org">AIMS Senegal · AIMS Lectures, 3rd Edition · Mbour, Senegal</div>
+      <p class="timeline-body">Delivered a high-level deep learning course at AIMS Senegal's annual summer school. Organized by the German Research Chair at AIMS with funding from the Alexander von Humboldt Foundation and DAAD.</p>
+      <div class="timeline-logos">
+        <span class="logo-chip">Humboldt Stiftung</span>
+        <span class="logo-chip">DAAD</span>
+        <span class="logo-chip">Universität Bielefeld</span>
+        <span class="logo-chip">AIMS Senegal</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">NOV–DEC 2024</div>
+      <div class="timeline-title">Speaker &amp; Organization Committee Member — ECaWoMaS</div>
+      <div class="timeline-org">Early Career Women in Mathematical Sciences · German Research Chair, AIMS Senegal</div>
+      <p class="timeline-body">Delivered invited talk on "Enhancing Flood Forecasting with BiLSTM Networks" and served as a member of the organizing committee for this international conference on women in mathematical sciences.</p>
+      <div class="timeline-logos">
+        <span class="logo-chip">Humboldt Stiftung</span>
+        <span class="logo-chip">DAAD</span>
+        <span class="logo-chip">Federal Ministry of Education, Germany</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">JUL 2024</div>
+      <div class="timeline-title">Selected Participant — Affordable AI Summer School</div>
+      <div class="timeline-org">Arab-German Young Academy of Sciences and Humanities (AGYA) · Bonn, Germany</div>
+      <p class="timeline-body">Selected among participants for AGYA's summer school on affordable and accessible AI, held in Bonn — establishing direct connections with the German academic research community.</p>
+      <div class="timeline-logos">
+        <span class="logo-chip">AGYA</span>
+        <span class="logo-chip">Bonn, Germany</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Get in Touch</h2>
+  </div>
+  <p class="contact-tagline">
+    Open to research collaborations, visiting researcher opportunities, 
+    and partnerships in AI for climate resilience and African languages.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:rahma.boughale@gmail.com" class="contact-link">
+      ✉ rahma.boughale@gmail.com
+    </a>
+    <a href="#" class="contact-link">
+      in LinkedIn
+    </a>
+    <a href="#" class="contact-link">
+      ⌥ GitHub
+    </a>
+    <a href="#" class="contact-link">
+      ◎ Google Scholar
+    </a>
+  </div>
+  <div class="footer-note">
+    Rahma Boughale · ENIT, University of Tunis El Manar · Smart MS SA, Nouakchott · MWiML · © 2026
+  </div>
+</section>
+
+</body>
+</html>
